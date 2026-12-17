@@ -1,9 +1,9 @@
 # EspFishBowl
 
-En levande fiskskål för **Waveshare ESP32-S3-Touch-LCD-1.28**.
+A living fishbowl for the **Waveshare ESP32-S3-Touch-LCD-1.28**.
 
-<img src="docs/img/skoldpadda.png" width="240" alt="Fiskskålen med en sköldpadda">
+<img src="docs/img/skoldpadda.png" width="240" alt="The fishbowl with a turtle">
 
-**[Installera från webbläsaren](https://mikaelmoran.github.io/FishBowl/)** med Chrome eller Edge på en dator.
+**[Install it from your browser](https://mikaelmoran.github.io/FishBowl/)** with Chrome or Edge on a computer.
 
-Här finns installationssidan och den färdiga firmwaren. Gratis för personligt, icke-kommersiellt bruk, se [licensen](LICENSE.md).
+This repository holds the install page and the ready-built firmware. Free for personal, non-commercial use, see the [license](LICENSE.md).

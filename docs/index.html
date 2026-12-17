@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EspFishBowl – installera fiskskålen</title>
-<meta name="description" content="En levande fiskskål för Waveshare ESP32-S3-Touch-LCD-1.28. Installera den direkt från webbläsaren.">
+<title>EspFishBowl – install the firmware</title>
+<meta name="description" content="A living fishbowl for the Waveshare ESP32-S3-Touch-LCD-1.28. Install it straight from your browser.">
 <meta property="og:title" content="EspFishBowl">
-<meta property="og:description" content="En levande fiskskål på en rund skärm. Installera den direkt från webbläsaren.">
+<meta property="og:description" content="A living fishbowl on a round screen. Install it straight from your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath d='M12 32c8-14 26-14 34 0-8 14-26 14-34 0zm32 0 10-9v18z' fill='white'/%3E%3C/svg%3E">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <style>
@@ -63,85 +63,85 @@ footer{padding:32px 0 44px;color:var(--muted);font-size:14px;border-top:1px soli
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#">EspFishBowl</a>
-<a class="all" href="/">Alla projekt</a><a href="#installera">Installera</a><a href="#start">Kom igång</a><a href="#funktioner">Funktioner</a><a href="#hjalp">Hjälp</a>
+<a class="all" href="/">All projects</a><a href="#install">Install</a><a href="#start">Getting started</a><a href="#features">Features</a><a href="#help">Help</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
 <div>
-<h1>En levande fiskskål på en rund skärm</h1>
-<p class="lead">Tre fiskar som äter, leker, sover och lär sig var du brukar mata dem. Vrid skålen och vattnet håller sig vågrätt. Allt körs på ett litet Waveshare-kort, och du installerar det härifrån.</p>
-<a class="btn" href="#installera">Till installationen</a>
+<h1>A living fishbowl on a round screen</h1>
+<p class="lead">Three fish that eat, play, sleep and learn where you usually feed them. Tilt the bowl and the water stays level. It all runs on a small Waveshare board, and you install it from this page.</p>
+<a class="btn" href="#install">Go to install</a>
 </div>
-<img class="glass" src="img/skoldpadda.png" width="480" height="480" alt="Fiskskålen på den runda skärmen, med en sköldpadda på besök">
+<img class="glass" src="img/skoldpadda.png" width="480" height="480" alt="The fishbowl on its round screen, with a turtle visiting">
 </div></header>
 
-<section id="installera" class="alt"><div class="wrap">
-<h2>Installera</h2>
-<p class="sub">Du behöver ett <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> (16 MB flash), en USB-kabel och en dator med Chrome eller Edge. Andra kort och skärmar är kopplade på annat sätt och fungerar inte.</p>
+<section id="install" class="alt"><div class="wrap">
+<h2>Install</h2>
+<p class="sub">You need a <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> (16 MB flash), a USB cable and a computer with Chrome or Edge. Other boards and screens are wired differently and will not work.</p>
 <div class="two">
 <div class="card">
-<h3>Fiskskålen <span id="version"></span></h3>
+<h3>EspFishBowl <span id="version"></span></h3>
 <esp-web-install-button manifest="manifest.json">
-<button slot="activate">Installera fiskskålen</button>
-<span slot="unsupported" class="notice"><b>Den här webbläsaren kan inte installera via USB.</b> Öppna sidan i Chrome eller Edge på en dator.</span>
-<span slot="not-allowed" class="notice"><b>Sidan måste öppnas via https</b> för att kunna installera.</span>
+<button slot="activate">Install EspFishBowl</button>
+<span slot="unsupported" class="notice"><b>This browser cannot install over USB.</b> Open this page in Chrome or Edge on a computer.</span>
+<span slot="not-allowed" class="notice"><b>This page must be opened over https</b> to install.</span>
 </esp-web-install-button>
 <ol>
-<li>Anslut kortet med en USB-kabel för data. Vissa kablar kan bara ladda.</li>
-<li>Tryck på knappen och välj porten. Den heter ofta något med <code>USB Single Serial</code> eller <code>CH343</code>.</li>
-<li>Första gången: kryssa i <b>Erase device</b>. När du uppdaterar: låt bli, så behålls Wi-Fi och inställningar.</li>
+<li>Connect the board with a USB data cable. Some cables can only charge.</li>
+<li>Press the button and choose the port. It is often called something like <code>USB Single Serial</code> or <code>CH343</code>.</li>
+<li>First time: tick <b>Erase device</b>. When you update: leave it unticked to keep your Wi-Fi and settings.</li>
 </ol>
 </div>
 <div class="card">
-<h3>Hittas inte kortet?</h3>
+<h3>Board not found?</h3>
 <ul>
-<li>Prova en annan kabel eller ett annat uttag, helst utan USB-hubb.</li>
-<li>Stäng andra program som använder porten, till exempel Arduino IDE eller PlatformIO.</li>
-<li>Håll in <kbd>BOOT</kbd>, tryck kort på <kbd>RESET</kbd>, släpp <kbd>BOOT</kbd> och försök igen.</li>
-<li>Syns ingen port alls i Windows eller på Mac? Installera <a href="https://www.wch-ic.com/products/CH343.html" rel="noopener">drivrutinen för CH343</a>.</li>
+<li>Try another cable or USB port, preferably without a hub.</li>
+<li>Close other programs that use the port, such as Arduino IDE or PlatformIO.</li>
+<li>Hold <kbd>BOOT</kbd>, briefly press <kbd>RESET</kbd>, release <kbd>BOOT</kbd> and try again.</li>
+<li>No port at all on Windows or Mac? Install the <a href="https://www.wch-ic.com/products/CH343.html" rel="noopener">CH343 driver</a>.</li>
 </ul>
 </div>
 </div>
 </div></section>
 
 <section id="start"><div class="wrap">
-<h2>Kom igång</h2>
-<p class="sub">Wi-Fi är frivilligt. Utan det simmar fiskarna ändå, men klockan visar <code>--:--</code> och väder och elpris saknas.</p>
+<h2>Getting started</h2>
+<p class="sub">Wi-Fi is optional. The fish swim without it, but the clock shows <code>--:--</code> and there is no weather or electricity price. The bowl's own menus and web page are in Swedish.</p>
 <ol class="steps">
-<li><h3>Skanna QR-koden</h3><p>Skålen visar en QR-kod när den startar utan sparat nätverk. Skanna den med mobilen för att ansluta till skålens eget nät. Tryck på skärmen om du vill hoppa över.</p></li>
-<li><h3>Välj ditt Wi-Fi</h3><p>Inställningssidan öppnas, annars går du till <code>192.168.4.1</code>. Välj ditt hemnätverk på 2,4 GHz och skriv lösenordet.</p></li>
-<li><h3>Ställ in skålen</h3><p>Öppna <code>http://fiskskal.local</code> på samma nätverk. Välj ort och elområde, så visas rätt väder och elpris.</p></li>
+<li><h3>Scan the QR code</h3><p>The bowl shows a QR code when it starts without a saved network. Scan it with your phone to join the bowl's own network. Tap the screen to skip this.</p></li>
+<li><h3>Choose your Wi-Fi</h3><p>The settings page opens by itself. If not, go to <code>192.168.4.1</code>. Pick your 2.4 GHz home network and enter the password.</p></li>
+<li><h3>Set up the bowl</h3><p>Open <code>http://fiskskal.local</code> on the same network. Choose your location for the weather and, in Sweden, your electricity price area.</p></li>
 </ol>
 </div></section>
 
-<section id="funktioner" class="alt"><div class="wrap">
-<h2>Lek med skålen</h2>
-<p class="sub">Knacka lätt eller tryck upptill för att mata. Tryck i vattnet för att locka fiskarna. Skaka försiktigt för vågor och bubblor.</p>
+<section id="features" class="alt"><div class="wrap">
+<h2>Play with the bowl</h2>
+<p class="sub">Knock gently or tap near the top to feed the fish. Tap the water to attract them. Shake carefully for waves and bubbles.</p>
 <div class="bowls">
-<div><img class="glass" src="img/regn-anka.png" width="480" height="480" loading="lazy" alt="Regn över skålen och en badanka på ytan"><h3>Riktigt väder</h3><p>Luften ovanför vattnet visar vädret där du bor.</p></div>
-<div><img class="glass" src="img/regnbage.png" width="480" height="480" loading="lazy" alt="En regnbåge ovanför vattnet"><h3>Regnbågar</h3><p>Titta upp när solen kommer fram efter regnet.</p></div>
-<div><img class="glass" src="img/ubat.png" width="480" height="480" loading="lazy" alt="En liten ubåt bland fiskarna"><h3>Besökare</h3><p>En ubåt, en sköldpadda eller någon annan tittar förbi.</p></div>
-<div><img class="glass" src="img/tomten.png" width="480" height="480" loading="lazy" alt="Tomtens släde på himlen"><h3>Tomten</h3><p>Håll utkik efter släden.</p></div>
+<div><img class="glass" src="img/regn-anka.png" width="480" height="480" loading="lazy" alt="Rain over the bowl and a rubber duck on the surface"><h3>Real weather</h3><p>The air above the water shows the weather where you live.</p></div>
+<div><img class="glass" src="img/regnbage.png" width="480" height="480" loading="lazy" alt="A rainbow above the water"><h3>Rainbows</h3><p>Look up when the sun comes out after rain.</p></div>
+<div><img class="glass" src="img/ubat.png" width="480" height="480" loading="lazy" alt="A small submarine among the fish"><h3>Visitors</h3><p>A submarine, a turtle or someone else drops by.</p></div>
+<div><img class="glass" src="img/tomten.png" width="480" height="480" loading="lazy" alt="Santa's sleigh in the sky"><h3>Santa</h3><p>Keep an eye out for the sleigh.</p></div>
 </div>
 </div></section>
 
 <section><div class="wrap web">
 <div>
-<h2>Styr den från mobilen</h2>
-<p class="sub" style="margin:0">Skålen har en egen webbsida på ditt hemnätverk. Där matar du fiskarna, ser hur de mår, följer elpriset och ställer in ljusstyrka och nattläge. Ingen app och inget konto behövs.</p>
+<h2>Control it from your phone</h2>
+<p class="sub" style="margin:0">The bowl has its own web page on your home network. Feed the fish, see how they are doing, follow Swedish electricity prices and set the brightness and night mode. No app or account needed.</p>
 </div>
-<img src="img/webbsida.png" width="2000" height="2360" loading="lazy" alt="Skålens webbsida med fiskar, elpris och väder">
+<img src="img/webbsida.png" width="2000" height="2360" loading="lazy" alt="The bowl's web page, in Swedish, with fish, electricity prices and weather">
 </div></section>
 
-<section id="hjalp" class="alt"><div class="wrap">
-<h2>Hjälp</h2>
-<details><summary>Hur uppdaterar jag?</summary><p>Anslut kortet och installera igen här, men kryssa inte i <b>Erase device</b>. Då behålls Wi-Fi och inställningar.</p></details>
-<details><summary>Hur byter jag Wi-Fi?</summary><p>Håll in BOOT-knappen i tre sekunder. Då visas QR-koden igen.</p></details>
-<details><summary>fiskskal.local öppnas inte</summary><p>Kontrollera att mobilen eller datorn är på samma nätverk och skriv <code>http://</code> framför. Alla enheter stöder inte sådana namn. Tryck kort på BOOT-knappen för att se skålens adress.</p></details>
-<details><summary>Skärmen släcks på batteri</summary><p>Det är meningen. På batteri somnar skålen efter en minut och vaknar när du rör den. Med USB-ström är den alltid på.</p></details>
+<section id="help" class="alt"><div class="wrap">
+<h2>Help</h2>
+<details><summary>How do I update?</summary><p>Connect the board and install again from this page, but leave <b>Erase device</b> unticked. Your Wi-Fi and settings are kept.</p></details>
+<details><summary>How do I change Wi-Fi?</summary><p>Hold the BOOT button for three seconds. The QR code appears again.</p></details>
+<details><summary>fiskskal.local does not open</summary><p>Check that your phone or computer is on the same network, and type <code>http://</code> in front. Not all devices support these names. Press BOOT briefly to see the bowl's address.</p></details>
+<details><summary>The screen turns off on battery</summary><p>That is intended. On battery the bowl falls asleep after a minute and wakes when you touch it. On USB power it is always on.</p></details>
 </div></section>
 
-<footer><div class="wrap">© 2026 Mikael Morán. Elpriser från elprisetjustnu.se. Väder från Open-Meteo (CC BY 4.0).</div></footer>
+<footer><div class="wrap">© 2026 Mikael Morán. Electricity prices from elprisetjustnu.se. Weather from Open-Meteo (CC BY 4.0).</div></footer>
 <script>
 fetch("manifest.json").then(r=>r.json()).then(m=>{document.getElementById("version").textContent="version "+m.version}).catch(()=>{});
 </script>
