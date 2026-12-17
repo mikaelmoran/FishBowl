@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EspFishBowl – installera fiskskålen</title>
+<meta name="description" content="En levande fiskskål för Waveshare ESP32-S3-Touch-LCD-1.28. Installera den direkt från webbläsaren.">
+<meta property="og:title" content="EspFishBowl">
+<meta property="og:description" content="En levande fiskskål på en rund skärm. Installera den direkt från webbläsaren.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath d='M12 32c8-14 26-14 34 0-8 14-26 14-34 0zm32 0 10-9v18z' fill='white'/%3E%3C/svg%3E">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#f6f8fb;--surface:#fff;--text:#0f172a;--muted:#526175;--border:#e2e8f0;--accent:#0f766e;--accent-soft:#ccfbf1;--grad:linear-gradient(135deg,#0f766e,#0369a1);--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);--glass:0 20px 50px rgba(7,25,35,.3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--accent)}
+img{display:block;width:100%;height:auto}
+code,kbd{font:600 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef2f7;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #0ea5e9;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,251,.94);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;font-weight:650;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+nav .brand{margin-right:auto;font-size:17px;font-weight:750;color:var(--text)}
+@media(max-width:640px){nav a:not(.brand,.all){display:none}}
+.hero{padding:64px 0;background:radial-gradient(1000px 500px at 85% 0,rgba(14,165,233,.14),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px;margin:0 0 26px}
+.btn,button[slot=activate]{display:inline-block;font:inherit;font-weight:700;padding:14px 24px;border-radius:12px;border:0;background:var(--grad);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover,button[slot=activate]:hover{filter:brightness(1.12)}
+.glass{border-radius:50%;border:10px solid #101c24;box-shadow:var(--glass)}
+.hero .glass{max-width:420px;margin:auto}
+section{padding:60px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--border)}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:680px;font-size:17px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:26px}
+.card ol,.card ul,.steps{margin:0;padding-left:1.3em}
+.card li+li{margin-top:10px}
+#version{color:var(--muted);font-weight:500;font-size:15px}
+esp-web-install-button{display:block;margin:16px 0 20px}
+.notice{display:block;padding:14px 16px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps li::marker{font-weight:800;color:var(--accent)}
+.steps p,.bowls p{margin:0;color:var(--muted);font-size:15px}
+.bowls{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 26px;text-align:center}
+.bowls .glass{border-width:7px;margin-bottom:14px}
+.web{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.web img{border-radius:16px;box-shadow:var(--glass)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 2px}
+footer{padding:32px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+@media(max-width:860px){.hero .wrap,.two,.web,.steps{grid-template-columns:1fr}.hero{padding:44px 0}.steps{gap:22px}.bowls{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#">EspFishBowl</a>
+<a class="all" href="/">Alla projekt</a><a href="#installera">Installera</a><a href="#start">Kom igång</a><a href="#funktioner">Funktioner</a><a href="#hjalp">Hjälp</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>En levande fiskskål på en rund skärm</h1>
+<p class="lead">Tre fiskar som äter, leker, sover och lär sig var du brukar mata dem. Vrid skålen och vattnet håller sig vågrätt. Allt körs på ett litet Waveshare-kort, och du installerar det härifrån.</p>
+<a class="btn" href="#installera">Till installationen</a>
+</div>
+<img class="glass" src="img/skoldpadda.png" width="480" height="480" alt="Fiskskålen på den runda skärmen, med en sköldpadda på besök">
+</div></header>
+
+<section id="installera" class="alt"><div class="wrap">
+<h2>Installera</h2>
+<p class="sub">Du behöver ett <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> (16 MB flash), en USB-kabel och en dator med Chrome eller Edge. Andra kort och skärmar är kopplade på annat sätt och fungerar inte.</p>
+<div class="two">
+<div class="card">
+<h3>Fiskskålen <span id="version"></span></h3>
+<esp-web-install-button manifest="manifest.json">
+<button slot="activate">Installera fiskskålen</button>
+<span slot="unsupported" class="notice"><b>Den här webbläsaren kan inte installera via USB.</b> Öppna sidan i Chrome eller Edge på en dator.</span>
+<span slot="not-allowed" class="notice"><b>Sidan måste öppnas via https</b> för att kunna installera.</span>
+</esp-web-install-button>
+<ol>
+<li>Anslut kortet med en USB-kabel för data. Vissa kablar kan bara ladda.</li>
+<li>Tryck på knappen och välj porten. Den heter ofta något med <code>USB Single Serial</code> eller <code>CH343</code>.</li>
+<li>Första gången: kryssa i <b>Erase device</b>. När du uppdaterar: låt bli, så behålls Wi-Fi och inställningar.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Hittas inte kortet?</h3>
+<ul>
+<li>Prova en annan kabel eller ett annat uttag, helst utan USB-hubb.</li>
+<li>Stäng andra program som använder porten, till exempel Arduino IDE eller PlatformIO.</li>
+<li>Håll in <kbd>BOOT</kbd>, tryck kort på <kbd>RESET</kbd>, släpp <kbd>BOOT</kbd> och försök igen.</li>
+<li>Syns ingen port alls i Windows eller på Mac? Installera <a href="https://www.wch-ic.com/products/CH343.html" rel="noopener">drivrutinen för CH343</a>.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>Kom igång</h2>
+<p class="sub">Wi-Fi är frivilligt. Utan det simmar fiskarna ändå, men klockan visar <code>--:--</code> och väder och elpris saknas.</p>
+<ol class="steps">
+<li><h3>Skanna QR-koden</h3><p>Skålen visar en QR-kod när den startar utan sparat nätverk. Skanna den med mobilen för att ansluta till skålens eget nät. Tryck på skärmen om du vill hoppa över.</p></li>
+<li><h3>Välj ditt Wi-Fi</h3><p>Inställningssidan öppnas, annars går du till <code>192.168.4.1</code>. Välj ditt hemnätverk på 2,4 GHz och skriv lösenordet.</p></li>
+<li><h3>Ställ in skålen</h3><p>Öppna <code>http://fiskskal.local</code> på samma nätverk. Välj ort och elområde, så visas rätt väder och elpris.</p></li>
+</ol>
+</div></section>
+
+<section id="funktioner" class="alt"><div class="wrap">
+<h2>Lek med skålen</h2>
+<p class="sub">Knacka lätt eller tryck upptill för att mata. Tryck i vattnet för att locka fiskarna. Skaka försiktigt för vågor och bubblor.</p>
+<div class="bowls">
+<div><img class="glass" src="img/regn-anka.png" width="480" height="480" loading="lazy" alt="Regn över skålen och en badanka på ytan"><h3>Riktigt väder</h3><p>Luften ovanför vattnet visar vädret där du bor.</p></div>
+<div><img class="glass" src="img/regnbage.png" width="480" height="480" loading="lazy" alt="En regnbåge ovanför vattnet"><h3>Regnbågar</h3><p>Titta upp när solen kommer fram efter regnet.</p></div>
+<div><img class="glass" src="img/ubat.png" width="480" height="480" loading="lazy" alt="En liten ubåt bland fiskarna"><h3>Besökare</h3><p>En ubåt, en sköldpadda eller någon annan tittar förbi.</p></div>
+<div><img class="glass" src="img/tomten.png" width="480" height="480" loading="lazy" alt="Tomtens släde på himlen"><h3>Tomten</h3><p>Håll utkik efter släden.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap web">
+<div>
+<h2>Styr den från mobilen</h2>
+<p class="sub" style="margin:0">Skålen har en egen webbsida på ditt hemnätverk. Där matar du fiskarna, ser hur de mår, följer elpriset och ställer in ljusstyrka och nattläge. Ingen app och inget konto behövs.</p>
+</div>
+<img src="img/webbsida.png" width="2000" height="2360" loading="lazy" alt="Skålens webbsida med fiskar, elpris och väder">
+</div></section>
+
+<section id="hjalp" class="alt"><div class="wrap">
+<h2>Hjälp</h2>
+<details><summary>Hur uppdaterar jag?</summary><p>Anslut kortet och installera igen här, men kryssa inte i <b>Erase device</b>. Då behålls Wi-Fi och inställningar.</p></details>
+<details><summary>Hur byter jag Wi-Fi?</summary><p>Håll in BOOT-knappen i tre sekunder. Då visas QR-koden igen.</p></details>
+<details><summary>fiskskal.local öppnas inte</summary><p>Kontrollera att mobilen eller datorn är på samma nätverk och skriv <code>http://</code> framför. Alla enheter stöder inte sådana namn. Tryck kort på BOOT-knappen för att se skålens adress.</p></details>
+<details><summary>Skärmen släcks på batteri</summary><p>Det är meningen. På batteri somnar skålen efter en minut och vaknar när du rör den. Med USB-ström är den alltid på.</p></details>
+</div></section>
+
+<footer><div class="wrap">© 2026 Mikael Morán. Elpriser från elprisetjustnu.se. Väder från Open-Meteo (CC BY 4.0).</div></footer>
+<script>
+fetch("manifest.json").then(r=>r.json()).then(m=>{document.getElementById("version").textContent="version "+m.version}).catch(()=>{});
+</script>
+</body>
+</html>
